@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Georgia', serif;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .envelope-container {
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background: #f9f9f9;
+            position: relative;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid #e74c3c;
+            z-index: 2;
+        }
+
+        .envelope::after {
+            content: '❤️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            z-index: 1;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .open-button {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .open-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6);
+        }
+
+        .open-button:active {
+            transform: translateY(0);
+        }
+
+        .instruction {
+            color: white;
+            font-size: 20px;
+            margin-top: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .letter-container {
+            max-width: 600px;
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            display: none;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .letter-container.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hearts {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 50px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #764ba2;
+        }
+
+        .letter-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .letter-body {
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+        }
+
+        .greeting {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #764ba2;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .signature p {
+            margin: 5px 0;
+        }
+
+        .with-love {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .decorative-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #764ba2, transparent);
+            margin: 20px auto;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            font-size: 20px;
+            animation: float 6s infinite;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            transition: all 0.3s;
+        }
+
+        .close-button:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope" onclick="openLetter()"></div>
+        <button class="open-button" onclick="openLetter()">Buka Surat</button>
+        <p class="instruction">Klik untuk membuka surat cinta ❤️</p>
+    </div>
+
+    <div class="letter-container" id="letterContainer">
+        <button class="close-button" onclick="closeLetter()">×</button>
+        <div class="hearts">❤️</div>
+        
+        <div class="letter-header">
+            <h1>Surat Cinta</h1>
+            <div class="decorative-line"></div>
+            <p class="date">18 Desember 2025</p>
+        </div>
+
+        <div class="letter-body">
+            <p class="greeting">Untuk Yang Terkasih kak dini,</p>
+            
+            <div class="content">
+                <p>
+                    Kata-kata mungkin tak cukup untuk menggambarkan perasaan yang ada di hatiku. 
+                    Setiap hari bersamamu adalah hari yang penuh kebahagiaan dan makna.
+                </p>
+                
+                <p>
+                    Kamu adalah alasan senyumku di pagi hari, dan bintang yang menerangi malamku. 
+                    Di dalam dirimu, aku menemukan ketenangan yang selama ini aku cari. 
+                    Kehadiranmu membuat dunia ini terasa lebih indah.
+                </p>
+                
+                <p>
+                    Terima kasih telah menjadi bagian dari hidupku. Terima kasih untuk setiap 
+                    tawa, setiap cerita, dan setiap momen berharga yang kita lalui bersama. 
+                    Kamu adalah hadiah terindah yang pernah aku terima.
+                </p>
+                
+                <p>
+                    Aku berharap kita bisa terus berjalan bersama, melewati suka dan duka, 
+                    menciptakan lebih banyak kenangan indah di masa depan. Karena denganmu, 
+                    aku yakin setiap hari akan selalu bermakna.
+                </p>
+            </div>
+
+            <div class="signature">
+                <p class="with-love">Dengan Cinta,</p>
+                <p>Yang Selalu Menyayangimu</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let heartsInterval;
+
+        function openLetter() {
+            document.getElementById('envelopeContainer').style.display = 'none';
+            document.getElementById('letterContainer').classList.add('show');
+            
+            // Start floating hearts
+            heartsInterval = setInterval(createFloatingHeart, 2000);
+            
+            // Create initial hearts
+            for(let i = 0; i < 3; i++) {
+                setTimeout(createFloatingHeart, i * 1000);
+            }
+        }
+
+        function closeLetter() {
+            document.getElementById('letterContainer').classList.remove('show');
+            document.getElementById('envelopeContainer').style.display = 'block';
+            
+            // Stop floating hearts
+            clearInterval(heartsInterval);
+            
+            // Remove existing floating hearts
+            const hearts = document.querySelectorAll('.floating-hearts');
+            hearts.forEach(heart => heart.remove());
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-hearts';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+    </script>
+</body>
+</html>
